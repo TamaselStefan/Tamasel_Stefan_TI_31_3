@@ -1,7 +1,8 @@
-// Etapa 1: extragerea trasaturilor din articolele Reuters.
-// Etapa 2: interogarea setului de date.
+// Laboratorul 1: extragerea trasaturilor din articolele Reuters.
+// Laboratorul 3: selectia trasaturilor (castigul informational).
 // Rulare: dotnet run            -> Reuters_34 (Training + Testing)
 //         dotnet run -- 7083    -> Reuters_7083 (eticheta All)
+//         dotnet run -- 7083 interogari_7083.txt -> si interogarile din fisier (Manhattan)
 class Program
 {
     static void Main(string[] args)
@@ -71,8 +72,19 @@ class Program
         Console.WriteLine($"Cuvinte in vectorul global: {vectorGlobal.Count}");
         Console.WriteLine("Vectorii au fost salvati in " + fisierVectori);
 
-        // Etapa 2: interogarea setului de date.
-        Interogare.Porneste(articole);
+        // Laboratorul 3: selectia trasaturilor, pornind de la fisierul de mai sus.
+        SelectiaTrasaturilor.Ruleaza(fisierVectori);
+
+        // Interogarea setului de date (Manhattan). Al doilea argument = fisierul cu interogari,
+        // cate una pe linie. Fara el, interogarile se scriu de la tastatura.
+        string fisierInterogari = args.Length > 1 ? args[1] : null;
+        if (fisierInterogari != null && !File.Exists(fisierInterogari))
+        {
+            Console.WriteLine("Nu gasesc fisierul cu interogari: " + fisierInterogari);
+            return;
+        }
+        string fisierRezultate = Path.Combine("output", "Reuters_" + set + "_interogari.txt");
+        Interogare.Porneste(articole, fisierInterogari, fisierRezultate);
     }
 
     // Citeste toate articolele dintr-un folder. Un fisier stricat nu opreste programul.

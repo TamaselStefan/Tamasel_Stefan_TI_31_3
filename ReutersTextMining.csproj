@@ -5,6 +5,9 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>disable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Fara ReutersTextMining.exe: Smart App Control din Windows blocheaza exe-urile nesemnate.
+         Programul porneste prin dotnet.exe (semnat de Microsoft), deci dotnet run merge in continuare. -->
+    <UseAppHost>false</UseAppHost>
   </PropertyGroup>
 
 </Project>

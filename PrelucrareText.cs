@@ -21,7 +21,6 @@ static class PrelucrareText
     // 3. Extragerea cuvintelor, exact in aceasta ordine:
     // litere mici -> doar a-z -> impartire in cuvinte -> fara stopwords (3.2)
     // -> radacina cuvantului (3.3).
-    // Aceeasi functie se foloseste si pentru interogarea utilizatorului.
     public static List<string> ExtrageCuvinte(string text)
     {
         // Orice nu e litera sau spatiu (punctuatie, cifre, linii noi) devine spatiu,
